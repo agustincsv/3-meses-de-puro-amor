@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de Amor para Mi Amorcito</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd6eb 100%);
+            min-height: 100vh;
+            font-family: 'Crimson Text', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Corazones flotantes animados */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .heart:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .heart:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .heart:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .heart:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .heart:nth-child(7) { left: 70%; animation-delay: 1.5s; }
+        .heart:nth-child(8) { left: 80%; animation-delay: 2.5s; }
+        .heart:nth-child(9) { left: 90%; animation-delay: 3.5s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Carta principal */
+        .love-letter {
+            background: #ffffff;
+            max-width: 600px;
+            width: 100%;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.2);
+            position: relative;
+            z-index: 2;
+            border: 3px solid #ffb6c1;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 105, 180, 0.1) 0%, transparent 50%);
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #d63384;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(214, 51, 132, 0.2);
+        }
+
+        .letter-subtitle {
+            font-size: 1.2rem;
+            color: #8b5a6b;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .decorative-line {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff69b4, transparent);
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .decorative-line::before,
+        .decorative-line::after {
+            content: '💕';
+            position: absolute;
+            top: -10px;
+            font-size: 20px;
+        }
+
+        .decorative-line::before { left: -30px; }
+        .decorative-line::after { right: -30px; }
+
+        .letter-content {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #5a5a5a;
+            text-align: justify;
+            margin-bottom: 40px;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .highlight {
+            color: #d63384;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .signature-section {
+            text-align: right;
+            margin-top: 40px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #d63384;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            font-size: 1rem;
+            color: #8b5a6b;
+            font-style: italic;
+        }
+
+        /* Decoraciones en las esquinas */
+        .corner-decoration {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff69b4, #ffb6c1);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .corner-decoration.top-left {
+            top: -30px;
+            left: -30px;
+        }
+
+        .corner-decoration.top-right {
+            top: -30px;
+            right: -30px;
+        }
+
+        .corner-decoration.bottom-left {
+            bottom: -30px;
+            left: -30px;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: -30px;
+            right: -30px;
+        }
+
+        /* Efectos hover */
+        .love-letter:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .love-letter {
+                padding: 40px 30px;
+                margin: 20px;
+            }
+            
+            .letter-title {
+                font-size: 2.5rem;
+            }
+            
+            .letter-content {
+                font-size: 1rem;
+            }
+        }
+
+        /* Animación de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .love-letter {
+            animation: fadeInUp 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts">
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+        <div class="heart">💝</div>
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+        <div class="heart">💝</div>
+        <div class="heart">💖</div>
+    </div>
+
+    <div class="love-letter">
+        <!-- Decoraciones en las esquinas -->
+        <div class="corner-decoration top-left"></div>
+        <div class="corner-decoration top-right"></div>
+        <div class="corner-decoration bottom-left"></div>
+        <div class="corner-decoration bottom-right"></div>
+
+        <div class="letter-header">
+            <h1 class="letter-title">3 Meses de Haberte Conocido</h1>
+            <p class="letter-subtitle">Para la persona más importante de mi vida</p>
+            <div class="decorative-line"></div>
+        </div>
+
+        <div class="letter-content">
+            <p>Hace exactamente 3 meses, sin imaginarlo, conocí a alguien que hoy se convirtió en una de las personas más importantes de mi vida. Fue en el colegio, en mi curso, en un día cualquiera… pero que con el tiempo descubrí que no fue cualquier día. Me acuerdo que al principio casi no hablábamos. Hasta sentía que me mirabas mal, y eso me alejaba más todavía. Pero incluso en esa distancia, me acuerdo de vos con esa <span class="highlight">remera de la tabla periódica</span>… y pensé "ella es demasiado para mí".</p>
+            
+            <p><span class="highlight">Nunca imaginé que, tres meses después, estaría escribiéndote esto con tanto amor.</span></p>
+            
+            <p>Hoy quiero agradecerte por cada momento compartido, por cómo sos conmigo, y por todo lo que despertaste en mí desde que llegaste a mi vida. Tu sonrisa, tus ojos, tus abrazos, tus mimos, tu forma de acariciarme el pelo o decirme que me amás… todo eso me hace sentir en paz. <span class="highlight">Me hacés sentir querido, valorado, acompañado.</span></p>
+            
+            <p>Me enamora cómo hablás de lo que te gusta, con tanta alegría, como si cada cosa que amás te hiciera brillar más fuerte. Me enamora que no te importe lo económico, que estés dispuesta a cualquier plan mientras estemos juntos. Me enamora tu forma de cuidarnos, de no dejar que lo nuestro se apague cuando las cosas se ponen difíciles. Y sobre todo <span class="highlight">me enamora la manera en que me amás. Porque es real. Porque se siente.</span></p>
+            
+            <p>Desde que te conocí, cambié. Ahora salgo más, vivo más, conozco lugares, y cada salida con vos es una historia nueva que me dan ganas de contar. Vos lograste que piense más en mi futuro, que le tenga menos miedo a lo que viene, que me crea más capaz. <span class="highlight">Tu amor me dio valor.</span> Y aunque a veces tengamos diferencias, aprendí que cuando hay amor verdadero, siempre se puede elegir quedarse, hablar, resolver, abrazarse fuerte y seguir.</p>
+            
+            <p><span class="highlight">No me olvido del 27 de abril en el polideportivo.</span> Ese día, cuando por fin hablamos, sentí algo distinto. Algo que no se explica fácil, pero se siente adentro. Y desde ese momento hasta hoy, no dejo de elegirte.</p>
+            
+            <p>Por eso hoy quiero prometerte algo:</p>
+            <p style="margin-left: 20px; font-style: italic;">
+                Prometo estar siempre para vos.<br>
+                Prometo que aunque tengamos días difíciles, nunca voy a dejar de amarte.<br>
+                Prometo que jamás te voy a romper el corazón.<br>
+                Prometo que mientras vos me elijas, yo te voy a elegir también.<br>
+                <span class="highlight">Prometo que pase lo que pase, mi corazón es tuyo.</span>
+            </p>
+            
+            <p>Gracias por estos tres meses de conocernos. Gracias por todo lo que sos, por todo lo que das, y por todo lo que provocás en mí. Ojalá podamos seguir sumando momentos, días, meses, años. <span class="highlight">Porque desde que te conocí, entendí lo que es amar de verdad.</span></p>
+            
+            <p><span class="highlight">Te amo con todo lo que soy.</span></p>
+        </div>
+
+        <div class="signature-section">
+            <div class="signature">Agustín ❤️</div>
+            <div class="date" style="font-style: italic; margin-top: 20px; font-size: 0.9rem; color: #8b5a6b;">
+                "Andábamos sin buscarnos pero sabiendo que andábamos para encontrarnos."<br>
+                — Julio Cortázar
+            </div>
+        </div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'969b87ae0526342e',t:'MTc1NDI4NDAzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
